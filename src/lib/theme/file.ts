@@ -19,6 +19,9 @@ import midnight_orange from './builtins/midnight_orange.theme.json' with { type:
 import midnight_blue from './builtins/midnight_blue.theme.json' with { type: 'json' };
 import midnight_purple from './builtins/midnight_purple.theme.json' with { type: 'json' };
 
+import dracula from './builtins/dracula.theme.json' with { type: 'json' };
+import nord from './builtins/nord.theme.json' with { type: 'json' };
+
 import { log } from '../logger';
 
 const THEMES_DIR = './themes';
@@ -55,9 +58,12 @@ export async function readThemes(): Promise<ZiplineTheme[]> {
     handleOverrideColors(cat_macchiato as unknown as ZiplineTheme),
     handleOverrideColors(cat_mocha as unknown as ZiplineTheme),
 
-    handleOverrideColors(midnight_orange as unknown as ZiplineTheme),
-    handleOverrideColors(midnight_blue as unknown as ZiplineTheme),
-    handleOverrideColors(midnight_purple as unknown as ZiplineTheme),
+handleOverrideColors(midnight_orange as unknown as ZiplineTheme),
+handleOverrideColors(midnight_blue as unknown as ZiplineTheme),
+handleOverrideColors(midnight_purple as unknown as ZiplineTheme),
+
+handleOverrideColors(dracula as unknown as ZiplineTheme),
+handleOverrideColors(nord as unknown as ZiplineTheme),
   );
 
   return parsedThemes;

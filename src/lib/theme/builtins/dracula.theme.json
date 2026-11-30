@@ -1,0 +1,33 @@
+{
+  "name": "Dracula",
+  "id": "builtin:dracula",
+  "colorScheme": "dark",
+  "colors": {
+    "blue": [
+      "#FFFFFF",
+      "#8be9fd",
+      "#7dd3fc",
+      "#6ec7fe",
+      "#6272a4",
+      "#50fa7b",
+      "#ff79c6",
+      "#bd93f9",
+      "#ffb86c",
+      "#ff5555"
+    ],
+    "dark": [
+      "#FFFFFF",
+      "#44475a",
+      "#6272a4",
+      "#282a36",
+      "#21222c",
+      "#191a21",
+      "#15161d",
+      "#0f1014",
+      "#0a0b0f",
+      "#050608"
+    ]
+  },
+  "primaryColor": "blue",
+  "mainBackgroundColor": "color-mix(in srgb, #282a36, black 20%)"
+}

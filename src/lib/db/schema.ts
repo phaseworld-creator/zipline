@@ -477,6 +477,7 @@ export const urls = pgTable(
     destination: text().notNull(),
     views: integer().default(0).notNull(),
     maxViews: integer(),
+    expiresAt: timestamp({ precision: 3, mode: 'date', withTimezone: true }),
     password: text(),
     enabled: boolean().default(true).notNull(),
     discordPreviewMode: text().$type<DiscordUrlPreviewMode>().default('destination').notNull(),

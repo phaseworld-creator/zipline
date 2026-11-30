@@ -36,6 +36,13 @@ export async function urlsRoute(
   if (!url) return res.callNotFound();
   if (!url.enabled) return res.callNotFound();
 
+  if (url.expiresAt && new Date(url.expiresAt) < new Date()) {
+    if (config.features.deleteOnMaxViews) {
+      await db.delete(urls).where(eq(urls.id, url.id));
+    }
+    return res.callNotFound();
+  }
+
   if (url.maxViews && url.views >= url.maxViews) {
     if (config.features.deleteOnMaxViews) {
       await db.delete(urls).where(eq(urls.id, url.id));

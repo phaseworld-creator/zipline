@@ -1,0 +1,33 @@
+{
+  "name": "Nord",
+  "id": "builtin:nord",
+  "colorScheme": "dark",
+  "colors": {
+    "blue": [
+      "#FFFFFF",
+      "#88c0d0",
+      "#81a1c1",
+      "#5e81ac",
+      "#8fbcbb",
+      "#a3be8c",
+      "#ebcb8b",
+      "#d08770",
+      "#bf616a",
+      "#b48ead"
+    ],
+    "dark": [
+      "#FFFFFF",
+      "#4c566a",
+      "#434c5e",
+      "#3b4252",
+      "#2e3440",
+      "#272c36",
+      "#21262f",
+      "#1a1e27",
+      "#14181f",
+      "#0d1016"
+    ]
+  },
+  "primaryColor": "blue",
+  "mainBackgroundColor": "color-mix(in srgb, #2e3440, black 20%)"
+}
