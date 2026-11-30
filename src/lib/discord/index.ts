@@ -431,3 +431,15 @@ export function createComponentPreviewHtml(
 
   return `<!doctype html><html><head><meta charset="utf-8"><meta name="robots" content="noindex,nofollow"><meta property="og:title" content="Shortened URL"><meta property="og:description" content="${safeDestination}"><meta property="og:url" content="${safeUrl}">${componentEmbed ? `<script id="discord:component-embed" type="application/json">${componentEmbed}</script>` : ''}</head><body></body></html>`;
 }
+
+export function createFilePreviewHtml(fileUrl: string, fileName: string, fileType: string, fileSize: number) {
+  const safeUrl = encode(fileUrl, { useNamedReferences: false });
+  const safeName = encode(fileName, { useNamedReferences: false });
+  const isVideo = fileType.startsWith('video/');
+
+  const ogTags = isVideo
+    ? `<meta property="og:type" content="video.other"><meta property="og:video" content="${safeUrl}"><meta property="og:video:url" content="${safeUrl}"><meta property="og:video:type" content="${fileType}"><meta property="og:video:width" content="1280"><meta property="og:video:height" content="720">`
+    : `<meta property="og:type" content="website">`;
+
+  return `<!doctype html><html><head><meta charset="utf-8"><meta name="robots" content="noindex,nofollow"><meta property="og:title" content="${safeName}"><meta property="og:description" content="${fileType} • ${fileSize} bytes"><meta property="og:url" content="${safeUrl}">${ogTags}</head><body></body></html>`;
+}
